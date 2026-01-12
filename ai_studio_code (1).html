@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bylldx | Strategic Growth for APM IOT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; color: #1e293b; }
+        
+        /* Interactive Elements Hierarchy */
+        .btn-primary { 
+            background-color: #2563eb; color: white; 
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.2); }
+        
+        .tab-btn {
+            border: 1px solid #e2e8f0; background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            border-color: #2563eb; background: white; color: #2563eb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .case-study-expand { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .case-study-expand.open { max-height: 600px; }
+        
+        /* Layout Center Alignment */
+        .main-container { max-width: 1100px; margin: 0 auto; }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100">
+
+    <!-- Header -->
+    <nav class="w-full bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50">
+        <div class="main-container px-6 py-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center font-black text-white italic">B</div>
+                <span class="text-xl font-extrabold tracking-tighter text-slate-900">BYLLDX</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase bg-slate-50 px-3 py-1 rounded-full border border-slate-100">Intelligence Partner</span>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="main-container px-6 pt-20 pb-16 text-center">
+        <p class="text-blue-600 font-bold text-xs tracking-[0.3em] uppercase mb-4">Strategic Growth Proposal</p>
+        <h1 class="text-5xl md:text-6xl font-[800] text-slate-900 mb-6 tracking-tight">
+            Scaling APM IOT with <br/><span class="text-blue-600 italic">Agentic Intelligence.</span>
+        </h1>
+        <p class="text-xl text-slate-500 font-medium opacity-80">
+            "This is what business life feels like, with Bylldx."
+        </p>
+    </header>
+
+    <!-- Interactive Section -->
+    <main class="main-container px-6 mb-24">
+        <div class="bg-slate-50 border border-slate-200 rounded-[3rem] p-4 md:p-8 shadow-sm">
+            
+            <!-- Dashboard Navigation -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <button onclick="setTab('copilot')" id="btn-copilot" class="tab-btn active p-6 rounded-[2rem] flex flex-col items-center text-center gap-2">
+                    <i data-lucide="message-square" class="w-6 h-6"></i>
+                    <span class="font-bold text-sm">Operational Copilot</span>
+                </button>
+                <button onclick="setTab('vision')" id="btn-vision" class="tab-btn p-6 rounded-[2rem] flex flex-col items-center text-center gap-2">
+                    <i data-lucide="scan-eye" class="w-6 h-6"></i>
+                    <span class="font-bold text-sm">Vision Compliance</span>
+                </button>
+                <button onclick="setTab('trace')" id="btn-trace" class="tab-btn p-6 rounded-[2rem] flex flex-col items-center text-center gap-2">
+                    <i data-lucide="layers" class="w-6 h-6"></i>
+                    <span class="font-bold text-sm">Traceability AI</span>
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="bg-white rounded-[2.5rem] p-8 md:p-12 border border-slate-100 min-h-[500px]">
+                
+                <!-- Tab 1: Copilot -->
+                <div id="tab-copilot" class="tab-content animate-in fade-in">
+                    <div class="max-w-2xl mx-auto text-center mb-10">
+                        <h2 class="text-3xl font-extrabold text-slate-900 mb-3">Conversational Ops</h2>
+                        <p class="text-slate-500">Talk to your fleet data instead of using search or manual filters.</p>
+                    </div>
+                    
+                    <div class="relative max-w-xl mx-auto mb-8">
+                        <input type="text" id="copilot-input" placeholder="Ask anything about APM fleet status..." class="w-full p-6 pl-14 rounded-2xl border border-slate-200 bg-slate-50 focus:border-blue-500 outline-none font-medium transition-all">
+                        <i data-lucide="search" class="absolute left-6 top-6 text-slate-400"></i>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2 mb-10">
+                        <button onclick="runSim('health')" class="px-5 py-2.5 bg-white border border-slate-200 rounded-full text-xs font-bold hover:border-blue-600 hover:text-blue-600 transition-all shadow-sm">Predict failures in Vedanta Fleet</button>
+                        <button onclick="runSim('dealer')" class="px-5 py-2.5 bg-white border border-slate-200 rounded-full text-xs font-bold hover:border-blue-600 hover:text-blue-600 transition-all shadow-sm">Chennai Hub Support Trends</button>
+                    </div>
+
+                    <div id="copilot-output" class="max-w-2xl mx-auto p-6 bg-slate-50 rounded-2xl border border-slate-100 text-sm italic text-slate-400 text-center">
+                        Select a query above to see agentic reasoning.
+                    </div>
+
+                    <!-- Embedded Blueprint -->
+                    <div class="max-w-2xl mx-auto mt-12 pt-8 border-t border-slate-100">
+                        <button onclick="toggleCase('case1')" class="w-full flex justify-between items-center group">
+                            <span class="text-[10px] font-extrabold text-blue-600 tracking-widest uppercase">Implementation Blueprint</span>
+                            <i data-lucide="chevron-down" id="icon-case1" class="text-blue-600 transition-transform"></i>
+                        </button>
+                        <div id="case1" class="case-study-expand">
+                            <div class="py-6 space-y-4">
+                                <h4 class="font-bold text-slate-900 underline decoration-blue-500 decoration-2 underline-offset-4">Unified Strategic Inbox</h4>
+                                <p class="text-sm text-slate-600">We consolidated SAP, CRM, and FleetEye data into a single AI context. Managers approve logistics and field requests via conversational prompts rather than navigating 4 different dashboards.</p>
+                                <div class="grid grid-cols-2 gap-4 text-[11px] font-bold uppercase text-slate-400">
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">Impact: 80% Faster Approvals</div>
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">Tech: Agentic RAG Pipeline</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Vision -->
+                <div id="tab-vision" class="tab-content hidden animate-in slide-in-from-bottom-4">
+                    <div class="max-w-2xl mx-auto text-center mb-12">
+                        <h2 class="text-3xl font-extrabold text-slate-900 mb-3">Vision Intelligence</h2>
+                        <p class="text-slate-500 text-sm">Automating RTO permits, ARAI certificates, and dealer documentation with 99.9% accuracy.</p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-10 bg-slate-50 p-10 rounded-3xl border border-slate-100 mb-12">
+                        <div class="w-24 h-32 bg-white border border-slate-200 rounded shadow-sm flex items-center justify-center text-[8px] text-slate-400 font-bold p-2 text-center">RTO CERTIFICATE (SCANNING)</div>
+                        <i data-lucide="zap" class="text-blue-600 animate-pulse"></i>
+                        <div class="w-44 p-4 bg-slate-900 rounded-xl text-[10px] font-mono text-blue-400 shadow-xl">
+                            BYLLDX_VERIFIED:<br/>ID: APM_X99_CH<br/>EXPIRY: OCT_2026<br/>STATUS: <span class="text-green-500">VALID</span>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Blueprint -->
+                    <div class="max-w-2xl mx-auto mt-12 pt-8 border-t border-slate-100">
+                        <button onclick="toggleCase('case2')" class="w-full flex justify-between items-center group">
+                            <span class="text-[10px] font-extrabold text-blue-600 tracking-widest uppercase">Implementation Blueprint</span>
+                            <i data-lucide="chevron-down" id="icon-case2" class="text-blue-600 transition-transform"></i>
+                        </button>
+                        <div id="case2" class="case-study-expand">
+                            <div class="py-6 space-y-4">
+                                <h4 class="font-bold text-slate-900 underline decoration-blue-500 decoration-2 underline-offset-4">VLM Compliance Automation</h4>
+                                <p class="text-sm text-slate-600">Using a custom-trained Vision Language Model (Qwen3-VL), we achieved 99.9% extraction accuracy for Indian business documents. This allows 1,600+ dealers to onboard in seconds, not days.</p>
+                                <div class="grid grid-cols-2 gap-4 text-[11px] font-bold uppercase text-slate-400">
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">Accuracy: 99.9% Reliable</div>
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">Scale: 1,600+ Dealers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Traceability -->
+                <div id="tab-trace" class="tab-content hidden animate-in slide-in-from-bottom-4">
+                    <div class="max-w-2xl mx-auto text-center mb-12">
+                        <h2 class="text-3xl font-extrabold text-slate-900 mb-3">Traceability Intelligence</h2>
+                        <p class="text-slate-500 text-sm">Ensuring quality consistency from the manufacturing floor to the final installation.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                        <div class="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                            <h4 class="font-bold text-slate-900 mb-2">Batch Genealogy</h4>
+                            <p class="text-xs text-slate-500">AI automatically links component batch IDs with field failure rates to prevent mass recalls.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                            <h4 class="font-bold text-slate-900 mb-2">Firmware Traceability</h4>
+                            <p class="text-xs text-slate-500">Track exact firmware versions deployed across 1.2M units to ensure OTA safety and consistency.</p>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Blueprint (NEW CASE STUDY) -->
+                    <div class="max-w-2xl mx-auto mt-12 pt-8 border-t border-slate-100">
+                        <button onclick="toggleCase('case3')" class="w-full flex justify-between items-center group">
+                            <span class="text-[10px] font-extrabold text-blue-600 tracking-widest uppercase">Implementation Blueprint</span>
+                            <i data-lucide="chevron-down" id="icon-case3" class="text-blue-600 transition-transform"></i>
+                        </button>
+                        <div id="case3" class="case-study-expand">
+                            <div class="py-6 space-y-4">
+                                <h4 class="font-bold text-slate-900 underline decoration-blue-500 decoration-2 underline-offset-4">Manufacturing Lineage AI</h4>
+                                <p class="text-sm text-slate-600">We developed a Digital Twin model for production batches. By correlating manufacturing environment data (temp/humidity) with field performance, we reduced warranty liability by 40%.</p>
+                                <div class="grid grid-cols-2 gap-4 text-[11px] font-bold uppercase text-slate-400">
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">Risk: 40% Lower Recalls</div>
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">Output: End-to-End Visibility</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-container px-6 text-center pb-32">
+        <h2 class="text-4xl font-[800] text-slate-900 mb-8">Ready to integrate the intelligence layer?</h2>
+        <button class="btn-primary px-12 py-5 rounded-full font-bold text-lg">Initiate Strategic Pilot</button>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function setTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+
+        function runSim(type) {
+            const out = document.getElementById('copilot-output');
+            const inp = document.getElementById('copilot-input');
+            out.innerHTML = "<span class='text-blue-600 font-bold'>Reasoning through APM One data...</span>";
+            
+            setTimeout(() => {
+                if(type === 'health') {
+                    inp.value = "Check health of Rover Elite units in Vedanta fleet.";
+                    out.innerHTML = "<div class='text-slate-800 font-medium text-left'><strong>ANALYSIS:</strong> Identified 3 units with irregular voltage patterns in Cluster A. Historical correlation suggests capacitor degradation. Ticket #9923 dispatched for maintenance.</div>";
+                } else {
+                    inp.value = "Chennai Hub Support Trends";
+                    out.innerHTML = "<div class='text-slate-800 font-medium text-left'><strong>INSIGHT:</strong> 22% spike in support tickets related to pairing firmware v1.9. Recommend automated dealer training update for Chennai region.</div>";
+                }
+            }, 1200);
+        }
+
+        function toggleCase(caseId) {
+            const el = document.getElementById(caseId);
+            const icon = document.getElementById('icon-' + caseId);
+            el.classList.toggle('open');
+            icon.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+    </script>
+</body>
+</html>
